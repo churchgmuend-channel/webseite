@@ -1,6 +1,6 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const still=false;
 
 /* ---------- Termine: hier neue Einträge ergänzen. Vergangene verschwinden von selbst. ---------- */
 const TERMINE=[
