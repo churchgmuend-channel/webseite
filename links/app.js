@@ -7,6 +7,7 @@ const TERMINE=[
   {t:'2026-12-27T10:30:00+01:00',n:'Church. Sunday',img:'reihe12'},
   {t:'2027-01-01T19:30:00+01:00',n:'Good News Friday',img:'tisch'},
   {t:'2027-01-08T19:30:00+01:00',n:'New Year Night',img:'newyear'},
+  {t:'2027-01-16T19:30:00+01:00',n:'Worship Night',img:'worship'},
 ];
 const f=(d,o)=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',...o}).format(d);
 const day=d=>f(d,{year:'numeric',month:'numeric',day:'numeric'}),now=new Date();

@@ -8,6 +8,7 @@ const TERMINE=[
   {t:'2026-12-27T10:30:00+01:00',n:'Church. Sunday',img:'reihe12'},
   {t:'2027-01-01T19:30:00+01:00',n:'Good News Friday',img:'tisch'},
   {t:'2027-01-08T19:30:00+01:00',n:'New Year Night',img:'newyear'},
+  {t:'2027-01-16T19:30:00+01:00',n:'Worship Night',img:'worship'},
 ];
 const f=(d,o)=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',...o}).format(d);
 const day=d=>f(d,{year:'numeric',month:'numeric',day:'numeric'}),now=new Date();
@@ -23,7 +24,7 @@ const tage=[...Array(60).keys()].map(i=>iso(new Date(+now+i*864e5))).filter(t=>!
 const wt=t=>new Date(t+'T12:00:00Z').getUTCDay(),offen=d=>+d+3*36e5>+now;
 const wann={fr:tage.filter(t=>wt(t)===5&&!TERMINE.some(e=>/night/i.test(e.n)&&e.t.startsWith(t))).map(t=>um(t,'19:30')).find(offen),
   so:tage.filter(t=>wt(t)===0&&Math.round((Date.parse(t)-Date.parse(ANKER))/864e5)%14===0).map(t=>um(t,'10:30')).find(offen),
-  wn:kommend.find(e=>/night/i.test(e.n))?.d};
+  wn:kommend.find(e=>/night/i.test(e.n)&&wt(iso(e.d))===5)?.d};
 for(const[k,d]of Object.entries(wann)){const el=$('#w-'+k);if(!d){el.textContent='Termin folgt';continue}
   el.textContent=(day(d)===day(now)?'Heute':`${f(d,{day:'numeric'}).replace('.','')}. ${f(d,{month:'long'}).slice(0,3)}`)+` um ${f(d,{hour:'2-digit',minute:'2-digit'})} Uhr`}
 /* Das gewählte Datum steht dann auch schon in der vorbereiteten E-Mail */
