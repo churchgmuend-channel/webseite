@@ -2,7 +2,7 @@ P=lambda n,a,c='':f'<div class="ph {c}"><img src="img/{n}.jpg" alt="{a}" loading
 E5=''.join(f'<i aria-hidden="true" style="--k:{k};--o:{o}">CHURCH.</i>' for k,o in[(-2,.22),(2,.22),(-1,.45),(1,.45)])
 echo=f'<span class="echo">{E5}<b>CHURCH.</b></span>'
 up='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>'
-YT='https://www.youtube.com/@ChurchSchw%C3%A4bischGm%C3%BCnd';IG='https://www.instagram.com/goodnewsfridays'
+YT='https://www.youtube.com/@ChurchSchw%C3%A4bischGm%C3%BCnd';IG='https://www.instagram.com/goodnewsfridays';WA='https://whatsapp.com/channel/0029VbA0N7vD8SDv2tYsJi27'
 import sys;import os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from predigten import REIHEN
 from urllib.parse import quote
@@ -88,7 +88,7 @@ html=f'''<!DOCTYPE html>
 <p>Jedes Mal eine andere Küche, inspirierende Musik und eine Message, die bewegt. Gemeinsam feiern, echte Gemeinschaft erleben und neue Leute kennenlernen.</p>{ask("Welcome Night","zur nächsten Welcome Night ")}<a class="btn line" href="#termine">Nächste Termine</a></section>
 
 <section id="termine" class="paper" data-nav="dark"><h2 class="rv">{lines('Termine')}</h2><div class="list" id="list"></div>
-<div class="every"><p>Jeden Freitag<b>Good News Friday, 19:30 Uhr</b></p><p>Jeden zweiten Sonntag<b>Church. Sunday, 10:30 Uhr</b></p></div>{ask("","mal bei euch vorbei")}</section>
+<div class="every"><p>Jeden Freitag<b>Good News Friday, 19:30 Uhr</b></p><p>Jeden zweiten Sonntag<b>Church. Sunday, 10:30 Uhr</b></p></div>{ask("","mal bei euch vorbei")}<p class="wa"><a class="btn dark" href="{WA}">WhatsApp-Kanal folgen</a><span>Termine und Flyer direkt aufs Handy</span></p></section>
 
 <section id="message" class="black" data-nav="light"><h2 class="rv">{lines('Message')}</h2>
 <div class="now"><figure>{P('reihe12','Titelbild Der Stern über dir','cut')}<figcaption><b>Der Stern über dir</b><span>Unsere Themenreihe im Dezember. Wie Gott dich dorthin führt, wo du hingehörst.</span></figcaption></figure>
@@ -103,7 +103,7 @@ html=f'''<!DOCTYPE html>
 <section id="kontakt" class="black" data-nav="light"><h2 class="rv">{lines('See you','soon')}</h2>
 <p class="lead up" style="margin-top:28px">Schreib uns und wir schicken dir unseren Treffpunkt.</p>
 <div class="direkt">{two(("","mal bei euch vorbei"))}</div>
-<div class="cols"><div><b>Seite</b><a href="#wir">Über uns</a><a href="#werte">Werte</a><a href="#termine">Termine</a><a href="#messages">Messages</a></div><div><b>Treffen</b><a href="#freitag">Freitag 19:30</a><a href="#sonntag">Sonntag 10:30</a><a href="#nights">Welcome Nights</a></div><div><b>Folgen</b><a href="{IG}">Instagram</a><a href="{YT}">YouTube</a></div><div><b>Ort</b><span>Schwäbisch Gmünd</span></div></div></section>
+<div class="cols"><div><b>Seite</b><a href="#wir">Über uns</a><a href="#werte">Werte</a><a href="#termine">Termine</a><a href="#messages">Messages</a></div><div><b>Treffen</b><a href="#freitag">Freitag 19:30</a><a href="#sonntag">Sonntag 10:30</a><a href="#nights">Welcome Nights</a></div><div><b>Folgen</b><a href="{IG}">Instagram</a><a href="{YT}">YouTube</a><a href="{WA}">WhatsApp-Kanal</a></div><div><b>Ort</b><span>Schwäbisch Gmünd</span></div></div></section>
 </main>
 <section id="messages" class="black" data-nav="light" hidden>
 <h1 class="rv">{lines('Messages')}</h1>

@@ -223,3 +223,5 @@ footer p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;
 
 
 @keyframes weg{to{opacity:0;visibility:hidden}}
+
+#termine .wa{margin-top:28px;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap}#termine .wa span{opacity:.7}
