@@ -8,11 +8,14 @@ const TERMINE=[
   {t:'2027-01-01T19:30:00+01:00',n:'Good News Friday',img:'tisch'},
   {t:'2027-01-08T19:30:00+01:00',n:'New Year Night',img:'newyear'},
   {t:'2027-01-16T19:30:00+01:00',n:'Worship Night',img:'worship'},
+  {t:'2027-01-17T10:30:00+01:00',n:'Church. Sunday',img:'kuchen'},
+  {t:'2027-01-23T12:00:00+01:00',n:'Schwarzlicht-Minigolf',img:'lachen',zeit:false},
+  {t:'2027-01-31T10:30:00+01:00',n:'Church. Sunday',img:'kuchen'},
 ];
 const f=(d,o)=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',...o}).format(d);
 const day=d=>f(d,{year:'numeric',month:'numeric',day:'numeric'}),now=new Date();
 const list=TERMINE.map(e=>({...e,d:new Date(e.t)})).filter(e=>+e.d+3*36e5>+now).slice(0,3);
-$('#termine').innerHTML=list.map(e=>`<li><img src="img/${e.img}.jpg" alt=""><div><b>${e.n}</b><span>${day(e.d)===day(now)?'Heute':f(e.d,{weekday:'short',day:'numeric',month:'long'})}, ${f(e.d,{hour:'2-digit',minute:'2-digit'})}&nbsp;Uhr</span></div></li>`).join('');
+$('#termine').innerHTML=list.map(e=>`<li><img src="img/${e.img}.jpg" alt=""><div><b>${e.n}</b><span>${day(e.d)===day(now)?'Heute':f(e.d,{weekday:'short',day:'numeric',month:'long'})}, ${e.zeit===false?'Uhrzeit folgt':f(e.d,{hour:'2-digit',minute:'2-digit'})+'&nbsp;Uhr'}</span></div></li>`).join('');
 if(!list.length)$('#demnaechst').hidden=true;
 
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('church.gmuend@gmail.com');b.textContent='Kopiert'}catch{b.textContent='Bitte markieren'}setTimeout(()=>b.textContent='Kopieren',2200)};

@@ -1,5 +1,6 @@
 # Alle Predigten vom YouTube-Kanal, neueste Reihe zuerst, Folgen in Reihenfolge der Veröffentlichung
 REIHEN=[
+('stern','Der Stern über dir','Wie Gott dich dorthin führt, wo du hingehörst','Dezember 2026','reihe12',[('mSpJ2incqhk','Wenn du nur wüsstest','25:38'),('UwGq1JGMO6E','Bedingungslos geliebt','12:51'),('RGo1oQa7OSg','Der Gott, der anklopft','28:19')]),
 ('morgengrauen','Vor dem Morgengrauen','Die Hoffnung in der Dunkelheit','November 2026','reihe11',[('OdBNG4QLZeI','Hör nicht auf zu fragen','24:04'),('rTk3KQDQKp4','Was, wenn das Warten Teil seines Plans ist?','15:14'),('cBBfM1wL9Uo','Die Zukunft gehört den Lebenden','26:45'),('idnvtypLVd0','Gott kommt nie zu spät','16:56')]),
 ('seasons','Seasons','Die Jahreszeiten unseres Lebens','Oktober 2026','reihe10',[('TZWKYjv7apw','Sei dankbar für jede Zeit','23:33'),('LBYvjNNEHEU','Hab Geduld, die Ernte kommt','19:04'),('tjjJVqeyq0c','Was geht dich das an?','24:45'),('mI5kGdSlae4','Alles zu seiner Zeit','14:27')]),
 ('next-level','Next Level','Was Gott als Nächstes mit dir vorhat','September 2026','reihe09',[('NCQ8uqyzaaE','Sei mutig und sei stark','11:56'),('YTrdp7Cn07I','Schmerz ist ein Geschenk','23:35'),('z3kJ-EtuRoM','Willst du es genug?','25:02')]),
@@ -18,4 +19,4 @@ REIHEN=[
 ('burn-the-ships','Burn the ships','','Juli 2025','burn',[('le2qMizzEms','Was wäre dein Leben ohne Plan B?','26:41'),('cq-QN9t8vkk','Ein Publikum von Einem','30:16'),('l5zSrEuyjGM','Kompromisslos','14:40')]),
 ]
 ids=[v[0] for r in REIHEN for v in r[5]]
-assert len(ids)==len(set(ids))==57,len(ids)
+assert len(ids)==len(set(ids))==60,len(ids)
