@@ -225,3 +225,7 @@ footer p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;
 @keyframes weg{to{opacity:0;visibility:hidden}}
 
 #termine .wa{margin-top:28px;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap}#termine .wa span{opacity:.7}
+#termine .lab{margin-top:clamp(36px,5vw,80px);font-weight:600;font-size:clamp(15px,1.2vw,19px);opacity:.7}#termine .lab+.list{margin-top:12px}
+#termine .weiter{margin-top:0}#termine .weiter summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,1.6vw,26px) 0;border-bottom:2px solid;font-weight:650;font-size:clamp(20px,2.2vw,36px);letter-spacing:-.035em}
+#termine .weiter summary::-webkit-details-marker{display:none}#termine .weiter summary span{font-size:.6em;opacity:.55;margin-right:auto}#termine .weiter summary::after{content:'+';font-weight:400;font-size:1.3em;line-height:1;transition:transform .4s var(--ease)}#termine .weiter[open] summary::after{transform:rotate(45deg)}
+#termine .weiter .list{margin-top:0;border-bottom:2px solid}#termine .weiter .list .ev:first-child{border-top:0}

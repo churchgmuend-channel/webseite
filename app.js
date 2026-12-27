@@ -15,16 +15,30 @@ const TERMINE=[
 ];
 const f=(d,o)=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',...o}).format(d);
 const day=d=>f(d,{year:'numeric',month:'numeric',day:'numeric'}),now=new Date();
-const kommend=TERMINE.map(e=>({...e,d:new Date(e.t)})).filter(e=>+e.d+4*36e5>+now);
-$('#list').innerHTML=kommend.length?kommend.map(e=>`<div class="ev"><div class="d">${f(e.d,{day:'numeric'}).replace('.','')}<small>${f(e.d,{weekday:'short'}).replace('.','')}, ${f(e.d,{month:'short'}).replace('.','')}</small></div><div class="n">${day(e.d)===day(now)?'<span class="now">Heute</span><br>':''}${e.n}</div><div class="h">${e.zeit===false?'folgt':f(e.d,{hour:'2-digit',minute:'2-digit'})}</div><img src="img/${e.img}.jpg" alt="" loading="lazy"></div>`).join(''):'<p class="lead" style="border-top:2px solid;padding:26px 0">Die nächsten besonderen Termine findest du auf Instagram.</p>';
-
-/* ---------- „Wann willst du kommen?“ kennt immer das nächste Datum ----------
-   Freitags jede Woche 19:30 Uhr (an Welcome Nights zählt der Eintrag dort), sonntags laut TERMINE, danach alle zwei Wochen 10:30 Uhr ab ANKER. Fällt etwas aus, hier eintragen. */
+/* Normale Good News Fridays (jeden Freitag 19:30) und Sundays im Zwei-Wochen-Takt ab ANKER erzeugt die Seite selbst.
+   In TERMINE gehören nur besondere Abende, Events und abweichende Sundays. Ein Eintrag am Freitagabend ersetzt dort den normalen GNF.
+   Fällt etwas aus, das Datum in AUSFALL eintragen. */
 const AUSFALL=['2026-12-25'],ANKER='2027-01-17';
 const iso=d=>f(d,{year:'numeric'})+'-'+f(d,{month:'2-digit'})+'-'+f(d,{day:'2-digit'});
 const um=(t,h)=>{const w=new Date(`${t}T${h}:00+01:00`);return f(w,{hour:'2-digit'}).slice(0,2)===h.slice(0,2)?w:new Date(`${t}T${h}:00+02:00`)};
+const wt=t=>new Date(t+'T12:00:00Z').getUTCDay(),std=d=>parseInt(f(d,{hour:'2-digit',hourCycle:'h23'}));
+const kommend=TERMINE.map(e=>({...e,d:new Date(e.t)})).filter(e=>+e.d+4*36e5>+now);
+const istFr=e=>wt(iso(e.d))===5&&std(e.d)>=17,istSo=e=>/sunday/i.test(e.n),normal=e=>e.gnf||/^good news friday$/i.test(e.n);
+const plan=[...kommend];
+for(let i=0;i<70;i++){const t=iso(new Date(+now+i*864e5));if(AUSFALL.includes(t))continue;const da=k=>kommend.some(e=>iso(e.d)===t&&k(e));
+  if(wt(t)===5&&!da(istFr))plan.push({n:'Good News Friday',img:'tisch',d:um(t,'19:30'),gnf:true});
+  if(wt(t)===0&&t>=ANKER&&Math.round((Date.parse(t)-Date.parse(ANKER))/864e5)%14===0&&!da(istSo))plan.push({n:'Church. Sunday',img:'kuchen',d:um(t,'10:30')});}
+const bald=plan.filter(e=>+e.d+4*36e5>+now&&!AUSFALL.includes(iso(e.d))).sort((a,b)=>a.d-b.d),grenze=+now+42*864e5;
+const naechst=[bald.find(istFr),bald.find(istSo),bald.find(e=>!istFr(e)&&!istSo(e)&&+e.d<grenze)].filter(Boolean).sort((a,b)=>a.d-b.d);
+const zeile=e=>`<div class="ev"><div class="d">${f(e.d,{day:'numeric'}).replace('.','')}<small>${f(e.d,{weekday:'short'}).replace('.','')}, ${f(e.d,{month:'short'}).replace('.','')}</small></div><div class="n">${day(e.d)===day(now)?'<span class="now">Heute</span><br>':''}${e.n}</div><div class="h">${e.zeit===false?'folgt':f(e.d,{hour:'2-digit',minute:'2-digit'})}</div><img src="img/${e.img}.jpg" alt="" loading="lazy"></div>`;
+$('#list').innerHTML=naechst.map(zeile).join('');
+/* Aufklappen: Sundays, besondere Nights und Events der nächsten sechs Wochen, ohne die normalen Freitage */
+const weitere=bald.filter(e=>!naechst.includes(e)&&!normal(e)&&+e.d<grenze);
+$('#list2').innerHTML=weitere.map(zeile).join('');$('#mehr').hidden=!weitere.length;$('#mehr summary span').textContent=weitere.length;
+
+/* ---------- „Wann willst du kommen?“ kennt immer das nächste Datum ---------- */
 const tage=[...Array(60).keys()].map(i=>iso(new Date(+now+i*864e5))).filter(t=>!AUSFALL.includes(t));
-const wt=t=>new Date(t+'T12:00:00Z').getUTCDay(),offen=d=>+d+3*36e5>+now;
+const offen=d=>+d+3*36e5>+now;
 const wann={fr:tage.filter(t=>wt(t)===5&&!TERMINE.some(e=>/night/i.test(e.n)&&e.t.startsWith(t))).map(t=>um(t,'19:30')).find(offen),
   so:[...kommend.filter(e=>/sunday/i.test(e.n)).map(e=>e.d),...tage.filter(t=>wt(t)===0&&t>=ANKER&&Math.round((Date.parse(t)-Date.parse(ANKER))/864e5)%14===0).map(t=>um(t,'10:30'))].filter(offen).sort((a,b)=>a-b)[0],
   wn:kommend.find(e=>/night/i.test(e.n)&&wt(iso(e.d))===5)?.d};

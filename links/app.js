@@ -14,7 +14,22 @@ const TERMINE=[
 ];
 const f=(d,o)=>new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',...o}).format(d);
 const day=d=>f(d,{year:'numeric',month:'numeric',day:'numeric'}),now=new Date();
-const list=TERMINE.map(e=>({...e,d:new Date(e.t)})).filter(e=>+e.d+3*36e5>+now).slice(0,3);
+/* Normale Good News Fridays (jeden Freitag 19:30) und Sundays im Zwei-Wochen-Takt ab ANKER erzeugt die Seite selbst.
+   In TERMINE gehören nur besondere Abende, Events und abweichende Sundays. Ein Eintrag am Freitagabend ersetzt dort den normalen GNF.
+   Fällt etwas aus, das Datum in AUSFALL eintragen. */
+const AUSFALL=['2026-12-25'],ANKER='2027-01-17';
+const iso=d=>f(d,{year:'numeric'})+'-'+f(d,{month:'2-digit'})+'-'+f(d,{day:'2-digit'});
+const um=(t,h)=>{const w=new Date(`${t}T${h}:00+01:00`);return f(w,{hour:'2-digit'}).slice(0,2)===h.slice(0,2)?w:new Date(`${t}T${h}:00+02:00`)};
+const wt=t=>new Date(t+'T12:00:00Z').getUTCDay(),std=d=>parseInt(f(d,{hour:'2-digit',hourCycle:'h23'}));
+const kommend=TERMINE.map(e=>({...e,d:new Date(e.t)})).filter(e=>+e.d+4*36e5>+now);
+const istFr=e=>wt(iso(e.d))===5&&std(e.d)>=17,istSo=e=>/sunday/i.test(e.n),normal=e=>e.gnf||/^good news friday$/i.test(e.n);
+const plan=[...kommend];
+for(let i=0;i<70;i++){const t=iso(new Date(+now+i*864e5));if(AUSFALL.includes(t))continue;const da=k=>kommend.some(e=>iso(e.d)===t&&k(e));
+  if(wt(t)===5&&!da(istFr))plan.push({n:'Good News Friday',img:'tisch',d:um(t,'19:30'),gnf:true});
+  if(wt(t)===0&&t>=ANKER&&Math.round((Date.parse(t)-Date.parse(ANKER))/864e5)%14===0&&!da(istSo))plan.push({n:'Church. Sunday',img:'kuchen',d:um(t,'10:30')});}
+const bald=plan.filter(e=>+e.d+4*36e5>+now&&!AUSFALL.includes(iso(e.d))).sort((a,b)=>a.d-b.d),grenze=+now+42*864e5;
+const naechst=[bald.find(istFr),bald.find(istSo),bald.find(e=>!istFr(e)&&!istSo(e)&&+e.d<grenze)].filter(Boolean).sort((a,b)=>a.d-b.d);
+const list=naechst;
 $('#termine').innerHTML=list.map(e=>`<li><img src="img/${e.img}.jpg" alt=""><div><b>${e.n}</b><span>${day(e.d)===day(now)?'Heute':f(e.d,{weekday:'short',day:'numeric',month:'long'})}, ${e.zeit===false?'Uhrzeit folgt':f(e.d,{hour:'2-digit',minute:'2-digit'})+'&nbsp;Uhr'}</span></div></li>`).join('');
 if(!list.length)$('#demnaechst').hidden=true;
 

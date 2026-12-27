@@ -87,7 +87,7 @@ html=f'''<!DOCTYPE html>
 <section id="nights" data-nav="light"><h2 aria-label="Welcome Nights"><span class="flip" aria-hidden="true"></span><span aria-hidden="true">Night</span></h2>
 <p>Jedes Mal eine andere Küche, inspirierende Musik und eine Message, die bewegt. Gemeinsam feiern, echte Gemeinschaft erleben und neue Leute kennenlernen.</p>{ask("Welcome Night","zur nächsten Welcome Night ")}<a class="btn line" href="#termine">Nächste Termine</a></section>
 
-<section id="termine" class="paper" data-nav="dark"><h2 class="rv">{lines('Termine')}</h2><div class="list" id="list"></div>
+<section id="termine" class="paper" data-nav="dark"><h2 class="rv">{lines('Termine')}</h2><p class="lab">Als Nächstes</p><div class="list" id="list"></div><details class="weiter" id="mehr" hidden><summary>Weitere Termine <span></span></summary><div class="list" id="list2"></div></details>
 <div class="every"><p>Jeden Freitag<b>Good News Friday, 19:30 Uhr</b></p><p>Jeden zweiten Sonntag<b>Church. Sunday, 10:30 Uhr</b></p></div>{ask("","mal bei euch vorbei")}<p class="wa"><a class="btn dark" href="{WA}">WhatsApp-Kanal folgen</a><span>Termine und Flyer direkt aufs Handy</span></p></section>
 
 <section id="message" class="black" data-nav="light"><h2 class="rv">{lines('Message')}</h2>
