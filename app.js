@@ -166,4 +166,8 @@ const tickF=T=>{const dt=Math.min(.05,(T-prevT)/1000);prevT=T;vel+=((scrollY-las
   if(draw&&scrollY<innerHeight&&!document.hidden)draw(Math.max(0,T-t0)/1000);
   requestAnimationFrame(tickF)};
 if(!still)requestAnimationFrame(tickF);
+
+/* ---------- Fragen: jede Woche drei andere, die Trios stehen in quelle/fragen.py ---------- */
+const trios=JSON.parse($('#drei').dataset.trios),trio=trios[Math.floor((+now/864e5+3)/7)%trios.length];
+$$('#drei a').forEach((a,i)=>{a.href='fragen/#'+trio[i][0];$('span',a).textContent=trio[i][1]});
 }

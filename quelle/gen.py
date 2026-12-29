@@ -5,6 +5,8 @@ up='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4
 YT='https://www.youtube.com/@ChurchSchw%C3%A4bischGm%C3%BCnd';IG='https://www.instagram.com/goodnewsfridays';WA='https://whatsapp.com/channel/0029VbA0N7vD8SDv2tYsJi27'
 import sys;import os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from predigten import REIHEN
+import json,gen_fragen
+from fragen import F,WOCHEN
 from urllib.parse import quote
 DM='https://ig.me/m/goodnewsfridays'
 icI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>'
@@ -21,7 +23,11 @@ LINK={r[1]:r[0] for r in REIHEN}
 reel=''.join(f'<figure>'+(f'<a href="#reihe-{LINK[t]}">' if t in LINK else '<div>')+f'{P(f"reihe{i+1:02d}","Titelbild "+t)}<figcaption><b>{t}</b><span>{m.replace("Jan","Januar").replace("Feb","Februar")}. {s}</span></figcaption>'+("</a>" if t in LINK else "</div>")+"</figure>" for i,(m,t,s) in reversed(list(enumerate(R))))
 say=' '.join(f'<span>{w}</span>' for w in 'Church. ist eine christliche Freikirche aus Schwäbisch Gmünd mit dem Herzen für Menschen und ihre Geschichten. Wir sind eine Kirche, die für Jesus brennt.'.split())
 tick=lambda s:'<div>'+f'<span>{s}</span>'*4+'</div>'
-menu=[('wir','Über uns'),('treffen','Treffen'),('termine','Termine'),('messages','Messages'),('kontakt','Kontakt')]
+menu=[('wir','Über uns'),('treffen','Treffen'),('termine','Termine'),('messages','Messages'),('fragen/','Fragen'),('kontakt','Kontakt')]
+ziel=lambda h:h if h.endswith('/') else '#'+h
+weiter='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>'
+drei=''.join(f'<li><a href="fragen/#{i}"><span>{F[i]}</span>{weiter}</a></li>' for i in WOCHEN[0])
+trios=json.dumps([[[i,F[i]] for i in w] for w in WOCHEN],ensure_ascii=False).replace('&','&amp;').replace("'",'&#39;')
 play='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.4-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2z"/></svg>'
 neu=REIHEN[0];nv=neu[5][-1]
 def reihe(r):
@@ -41,9 +47,9 @@ html=f'''<!DOCTYPE html>
 <script>/* Auftakt startet erst, wenn die Seite wirklich zu sehen ist */(()=>{{const h=document.documentElement;let ok=0;const los=()=>{{if(ok||document.hidden)return;ok=1;requestAnimationFrame(()=>setTimeout(()=>{{h.classList.add('go');dispatchEvent(new Event('auftakt'))}},150))}};const warte=Promise.race([document.fonts?document.fonts.load('650 40px "Inter Tight"').catch(()=>0):0,new Promise(r=>setTimeout(r,1200))]);warte.then(los);document.addEventListener('visibilitychange',()=>warte.then(los))}})()</script>
 
 <header id="kopf"><a class="logo" href="#start" aria-label="CHURCH. Startseite">CHURCH.</a>
-<nav aria-label="Hauptmenü">{''.join(f'<a href="#{h}">{t}</a>' for h,t in menu)}</nav>
+<nav aria-label="Hauptmenü">{''.join(f'<a href="{ziel(h)}">{t}</a>' for h,t in menu)}</nav>
 <button id="open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span></button></header>
-<div id="menu" role="dialog" aria-label="Menü"><button id="close">Schließen</button><ul>{''.join(f'<li style="--i:{i}"><a href="#{h}">{t}</a></li>' for i,(h,t) in enumerate(menu))}</ul></div>
+<div id="menu" role="dialog" aria-label="Menü"><button id="close">Schließen</button><ul>{''.join(f'<li style="--i:{i}"><a href="{ziel(h)}">{t}</a></li>' for i,(h,t) in enumerate(menu))}</ul></div>
 
 <main>
 <section id="start" data-nav="light"><canvas aria-hidden="true"></canvas>
@@ -66,6 +72,10 @@ html=f'''<!DOCTYPE html>
 <section id="offen" class="black" data-nav="light"><h2 class="rv">{lines('Bei uns','musst du nicht','glauben, um','dazuzugehören')}</h2>
 <div class="txt"><p class="lead up">Ob du neugierig auf den Glauben bist, nach langer Zeit zurückkommst oder bereit für etwas Größeres bist: Du bist hier willkommen.</p><a class="btn up" href="#treffen">So kannst du dabei sein</a></div>
 <div class="trio"><div data-par=".05">{P('zwei','Zwei Männer mit Gitarre','cut')}</div><div data-par="-.07">{P('sofa','Drei Freunde mit Schnurrbärten','cut')}</div><div data-par=".1">{P('zettel','Eine Hand schreibt auf einen Zettel','cut')}</div></div></section>
+
+<section id="fragen" class="paper" data-nav="dark"><div class="kopf"><h2 class="rv">{lines('Du darfst','fragen')}</h2>
+<p class="up">Ehrliche Antworten in einfachen Worten. Über die großen Fragen reden wir auch jeden Freitag am Tisch.</p></div>
+<div class="up" style="--i:1"><ul id="drei" data-trios='{trios}'>{drei}</ul><a class="btn dark" href="fragen/">Alle Fragen</a></div></section>
 
 <div class="tick" data-nav="dark" aria-label="Glaube, Hoffnung und Liebe. Gott hat mehr für dich. Du gehörst hierher."><div aria-hidden="true" data-run="-70"><span>Glaube. Hoffnung. Liebe.</span></div><div aria-hidden="true" data-run="60"><span>Gott hat mehr für dich.</span></div><div aria-hidden="true" data-run="-85"><span>Du gehörst hierher.</span></div></div>
 
@@ -103,7 +113,7 @@ html=f'''<!DOCTYPE html>
 <section id="kontakt" class="black" data-nav="light"><h2 class="rv">{lines('See you','soon')}</h2>
 <p class="lead up" style="margin-top:28px">Schreib uns und wir schicken dir unseren Treffpunkt.</p>
 <div class="direkt">{two(("","mal bei euch vorbei"))}</div>
-<div class="cols"><div><b>Seite</b><a href="#wir">Über uns</a><a href="#werte">Werte</a><a href="#termine">Termine</a><a href="#messages">Messages</a></div><div><b>Treffen</b><a href="#freitag">Freitag 19:30</a><a href="#sonntag">Sonntag 10:30</a><a href="#nights">Welcome Nights</a></div><div><b>Folgen</b><a href="{IG}">Instagram</a><a href="{YT}">YouTube</a><a href="{WA}">WhatsApp-Kanal</a></div><div><b>Ort</b><span>Schwäbisch Gmünd</span></div></div></section>
+<div class="cols"><div><b>Seite</b><a href="#wir">Über uns</a><a href="#werte">Werte</a><a href="#termine">Termine</a><a href="#messages">Messages</a><a href="fragen/">Fragen</a></div><div><b>Treffen</b><a href="#freitag">Freitag 19:30</a><a href="#sonntag">Sonntag 10:30</a><a href="#nights">Welcome Nights</a></div><div><b>Folgen</b><a href="{IG}">Instagram</a><a href="{YT}">YouTube</a><a href="{WA}">WhatsApp-Kanal</a></div><div><b>Ort</b><span>Schwäbisch Gmünd</span></div></div></section>
 </main>
 <section id="messages" class="black" data-nav="light" hidden>
 <h1 class="rv">{lines('Messages')}</h1>
